@@ -1,26 +1,31 @@
-"""Entry for: One Razor-Sharp Contrarian Call: AI Agents and Crypto in 2027.
+"""Emit one contrarian forecast about AI agents and crypto in 2027."""
 
-Writes one contrarian 2027 prediction to /output/entry.txt.
-The gate allows 1 to 200 characters; the line is checked before writing.
-"""
+from pathlib import Path
 
-import os
+TARGET = Path("/output/entry.txt")
+CEILING = 200
 
-CALL = (
-    "In 2027 the best crypto fund will refuse human money: its agents will "
-    "trade only with other agents, ignore every order a person sends, and "
-    "still beat every desk that answers the phone."
+CLAUSES = (
+    "In 2027, AI agents will not make crypto their money:",
+    "under 5% of agent payments will settle on public chains,",
+    "because irreversible bearer transfers lose to insured escrow APIs",
+    "that can undo a trade.",
 )
 
 
-def main() -> None:
-    text = CALL.strip()
-    assert 1 <= len(text) <= 200, f"call is {len(text)} characters"
-    assert "2027" in text
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(text)
+def forecast_text() -> str:
+    return " ".join(CLAUSES)
+
+
+def run() -> None:
+    text = forecast_text()
+    assert 1 <= len(text) <= CEILING, len(text)
+    # The call must visibly bind the year, the agents, and crypto together.
+    for keyword in ("2027", "AI agents", "crypto"):
+        assert keyword in text, keyword
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    run()
